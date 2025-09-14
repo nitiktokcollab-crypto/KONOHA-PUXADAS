@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konoha Puxadas - Sistema de Teste</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .login-container {
+            padding: 30px 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #2c3e50, #1a2a6c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-logout {
+            background: #dc3545;
+            width: auto;
+            padding: 10px 15px;
+            margin-top: 15px;
+        }
+        
+        .btn-logout:hover {
+            background: #c82333;
+        }
+        
+        .user-type {
+            display: flex;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .user-option {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .user-option.active {
+            background: #1a2a6c;
+            color: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .admin-panel {
+            padding: 20px;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .requests-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .request-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1a2a6c;
+        }
+        
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        .request-data {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .client-view {
+            padding: 20px;
+        }
+        
+        .options-container {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .options-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .option-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .option-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #0056b3;
+        }
+        
+        .option-btn i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .option-btn span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .response-container {
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+            min-height: 100px;
+        }
+        
+        .response-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .response-content {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-instructions {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .test-instructions h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .test-instructions ol {
+            padding-left: 20px;
+        }
+        
+        .test-instructions li {
+            margin-bottom: 8px;
+            color: #155724;
+        }
+        
+        @media (max-width: 500px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Login -->
+        <div id="loginView">
+            <header>
+                <h1>Konoha Puxadas</h1>
+                <p class="description">Sistema de Consultas Veiculares</p>
+            </header>
+            
+            <div class="login-container">
+                <div class="user-type">
+                    <div class="user-option active" id="clientOption">Cliente</div>
+                    <div class="user-option" id="adminOption">Administrador</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" placeholder="Digite seu usuário">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Digite sua senha">
+                </div>
+                
+                <button id="loginBtn" class="btn">Entrar no Sistema</button>
+                
+                <!-- Credenciais de exemplo -->
+                <div class="test-instructions">
+                    <h3>Como testar o sistema:</h3>
+                    <ol>
+                        <li><strong>Para testar como CLIENTE:</strong></li>
+                        <li> - Selecione "Cliente"</li>
+                        <li> - Usuário: <code>usuario</code></li>
+                        <li> - Senha: <code>senha123</code></li>
+                        <li><strong>Para testar como ADMIN:</strong></li>
+                        <li> - Selecione "Administrador"</li>
+                        <li> - Usuário: <code>admin</code></li>
+                        <li> - Senha: <code>admin123</code></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <footer>
+                <p>© 2023 Konoha Puxadas - Sistema de Teste</p>
+            </footer>
+        </div>
+        
+        <!-- Visualização do Cliente -->
+        <div id="clientView" class="hidden">
+            <header>
+                <h1>Konoha Puxadas</h1>
+                <p class="description">Sistema de Consultas Veiculares</p>
+            </header>
+            
+            <div class="client-view">
+                <div class="options-container">
+                    <div class="options-title">O que você deseja consultar?</div>
+                    
+                    <div class="options-grid">
+                        <div class="option-btn" id="placaBtn">
+                            <i class="fas fa-car"></i>
+                            <span>Placa</span>
+                        </div>
+                        
+                        <div class="option-btn" id="renavamBtn">
+                            <i class="fas fa-file-alt"></i>
+                            <span>RENAVAM</span>
+                        </div>
+                        
+                        <div class="option-btn" id="vistoriaBtn">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Vistoria</span>
+                        </div>
+                        
+                        <div class="option-btn" id="radarBtn">
+                            <i class="fas fa-camera"></i>
+                            <span>Radar</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <div id="placaForm" class="form-group hidden">
+                        <label for="placa">Número da Placa</label>
+                        <input type="text" id="placa" placeholder="Ex: ABC1D23" maxlength="7">
+                    </div>
+                    
+                    <div id="renavamForm" class="form-group hidden">
+                        <label for="renavam">Número do RENAVAM</label>
+                        <input type="text" id="renavam" placeholder="Ex: 12345678901" maxlength="11">
+                    </div>
+                    
+                    <div id="vistoriaForm" class="form-group hidden">
+                        <label for="vistoria">Código de Vistoria</label>
+                        <input type="text" id="vistoria" placeholder="Digite o código da vistoria">
+                    </div>
+                    
+                    <div id="radarForm" class="form-group hidden">
+                        <label for="radar">Código do Radar</label>
+                        <input type="text" id="radar" placeholder="Digite o código do radar">
+                    </div>
+                    
+                    <button id="submitBtn" class="btn" disabled>
+                        <i class="fas fa-paper-plane"></i> Enviar Consulta
+                    </button>
+                </div>
+                
+                <div class="response-container">
+                    <div class="response-title">Resposta</div>
+                    <div class="response-content" id="responseContent">
+                        <p id="noResponse">Aguardando sua consulta...</p>
+                    </div>
+                </div>
+                
+                <button id="clientLogoutBtn" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+        
+        <!-- Visualização do Administrador -->
+        <div id="adminView" class="hidden">
+            <header>
+                <h1>Konoha Puxadas</h1>
+                <p class="description">Painel Administrativo</p>
+            </header>
+            
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h2>Requisições Recebidas</h2>
+                    <button id="adminLogoutBtn" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+                
+                <div class="requests-list" id="requestsList">
+                    <p id="noRequests">Nenhuma requisição recebida ainda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos da interface
+            const loginView = document.getElementById('loginView');
+            const clientView = document.getElementById('clientView');
+            const adminView = document.getElementById('adminView');
+            const clientOption = document.getElementById('clientOption');
+            const adminOption = document.getElementById('adminOption');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const clientLogoutBtn = document.getElementById('clientLogoutBtn');
+            const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+            
+            // Credenciais (em um sistema real, isso estaria no backend)
+            const users = {
+                'usuario': { password: 'senha123', role: 'client' },
+                'admin': { password: 'admin123', role: 'admin' }
+            };
+            
+            let currentUser = null;
+            let requests = JSON.parse(localStorage.getItem('konoha_requests')) || [];
+            
+            // Alternar entre cliente e administrador no login
+            clientOption.addEventListener('click', function() {
+                clientOption.classList.add('active');
+                adminOption.classList.remove('active');
+            });
+            
+            adminOption.addEventListener('click', function() {
+                adminOption.classList.add('active');
+                clientOption.classList.remove('active');
+            });
+            
+            // Processar login
+            loginBtn.addEventListener('click', function() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                const isAdmin = adminOption.classList.contains('active');
+                
+                if (!username || !password) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+                
+                // Verificar credenciais
+                if (users[username] && users[username].password === password) {
+                    // Verificar se a role corresponde à seleção
+                    const expectedRole = isAdmin ? 'admin' : 'client';
+                    if (users[username].role === expectedRole) {
+                        currentUser = username;
+                        
+                        // Redirecionar para a view apropriada
+                        if (isAdmin) {
+                            loginView.classList.add('hidden');
+                            adminView.classList.remove('hidden');
+                            loadAdminRequests();
+                        } else {
+                            loginView.classList.add('hidden');
+                            clientView.classList.remove('hidden');
+                            initClientInterface();
+                        }
+                    } else {
+                        alert('Você não tem permissão para acessar esta área.');
+                    }
+                } else {
+                    alert('Credenciais inválidas. Tente novamente.');
+                }
+            });
+            
+            // Logout
+            clientLogoutBtn.addEventListener('click', function() {
+                clientView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+                clearLoginForm();
+            });
+            
+            adminLogoutBtn.addEventListener('click', function() {
+                adminView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+                clearLoginForm();
+            });
+            
+            function clearLoginForm() {
+                usernameInput.value = '';
+                passwordInput.value = '';
+                clientOption.classList.add('active');
+                adminOption.classList.remove('active');
+            }
+            
+            function initClientInterface() {
+                const optionButtons = document.querySelectorAll('.option-btn');
+                const forms = {
+                    placa: document.getElementById('placaForm'),
+                    renavam: document.getElementById('renavamForm'),
+                    vistoria: document.getElementById('vistoriaForm'),
+                    radar: document.getElementById('radarForm')
+                };
+                const submitBtn = document.getElementById('submitBtn');
+                const responseContent = document.getElementById('responseContent');
+                const noResponse = document.getElementById('noResponse');
+                
+                let currentOption = null;
+                
+                // Adicionar eventos de clique para os botões
+                optionButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.id.replace('Btn', '');
+                        
+                        // Remover a classe active de todos os botões
+                        optionButtons.forEach(btn => btn.classList.remove('active'));
+                        
+                        // Adicionar a classe active ao botão clicado
+                        this.classList.add('active');
+                        
+                        // Ocultar todos os formulários
+                        Object.values(forms).forEach(form => form.classList.add('hidden'));
+                        
+                        // Mostrar o formulário correspondente
+                        if (forms[id]) {
+                            forms[id].classList.remove('hidden');
+                            submitBtn.disabled = false;
+                            currentOption = id;
+                        }
+                    });
+                });
+                
+                // Evento de envio do formulário
+                submitBtn.addEventListener('click', function() {
+                    let value = '';
+                    let typeName = '';
+                    
+                    // Obter o valor do campo correspondente
+                    switch(currentOption) {
+                        case 'placa':
+                            value = document.getElementById('placa').value.trim().toUpperCase();
+                            typeName = 'Placa';
+                            if (!/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(value)) {
+                                alert('Por favor, informe uma placa válida no formato ABC1D23.');
+                                return;
+                            }
+                            break;
+                        case 'renavam':
+                            value = document.getElementById('renavam').value.trim();
+                            typeName = 'RENAVAM';
+                            if (!/^[0-9]{11}$/.test(value)) {
+                                alert('Por favor, informe um RENAVAM válido com 11 dígitos.');
+                                return;
+                            }
+                            break;
+                        case 'vistoria':
+                            value = document.getElementById('vistoria').value.trim();
+                            typeName = 'Vistoria';
+                            if (!value) {
+                                alert('Por favor, informe o código da vistoria.');
+                                return;
+                            }
+                            break;
+                        case 'radar':
+                            value = document.getElementById('radar').value.trim();
+                            typeName = 'Radar';
+                            if (!value) {
+                                alert('Por favor, informe o código do radar.');
+                                return;
+                            }
+                            break;
+                    }
+                    
+                    // Desabilitar o botão para evitar múltiplos envios
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+                    
+                    // Simular envio da consulta
+                    sendRequest(typeName, value);
+                });
+                
+                function sendRequest(type, value) {
+                    // Remover a mensagem inicial
+                    if (noResponse.style.display !== 'none') {
+                        noResponse.style.display = 'none';
+                    }
+                    
+                    // Mostrar mensagem de aguarde
+                    responseContent.innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #1a2a6c;"></i>
+                            <p style="margin-top: 15px; font-weight: 600;">Sua consulta foi enviada!</p>
+                            <p>Aguarde enquanto processamos sua solicitação.</p>
+                        </div>
+                    `;
+                    
+                    // Criar objeto de requisição
+                    const requestData = {
+                        id: Date.now(),
+                        type: type,
+                        value: value,
+                        timestamp: new Date().toISOString(),
+                        user: currentUser,
+                        status: 'pending'
+                    };
+                    
+                    // Salvar no localStorage
+                    requests.push(requestData);
+                    localStorage.setItem('konoha_requests', JSON.stringify(requests));
+                    
+                    // Simular tempo de processamento
+                    setTimeout(() => {
+                        // Gerar uma resposta simulada
+                        const responses = {
+                            'Placa': [
+                                "Veículo encontrado: Honda Civic 2020, Cor: Prata",
+                                "Placa consultada: Status regular, sem restrições",
+                                "Veículo com débitos pendentes. Entre em contato para mais informações."
+                            ],
+                            'RENAVAM': [
+                                "Documento validado: RENAVAM ativo e regular",
+                                "Consulta RENAVAM: Veículo com IPVA em dia",
+                                "Documento com pendência de vistoria. Regularize para evitar multas."
+                            ],
+                            'Vistoria': [
+                                "Vistoria aprovada: Veículo dentro dos padrões de segurança",
+                                "Vistoria reprovada: Itens críticos necessitam de reparo",
+                                "Vistoria em análise: Aguarde contato do departamento técnico"
+                            ],
+                            'Radar': [
+                                "Multa identificada: Excesso de velocidade na Av. Paulista",
+                                "Nenhuma infração detectada para este veículo",
+                                "Multa por estacionamento em local proibido - R$ 88,38"
+                            ]
+                        };
+                        
+                        const randomResponse = responses[type][Math.floor(Math.random() * responses[type].length)];
+                        
+                        // Atualizar a requisição com a resposta
+                        const requestIndex = requests.findIndex(req => req.id === requestData.id);
+                        if (requestIndex !== -1) {
+                            requests[requestIndex].status = 'completed';
+                            requests[requestIndex].response = randomResponse;
+                            requests[requestIndex].responseTime = new Date().toISOString();
+                            localStorage.setItem('konoha_requests', JSON.stringify(requests));
+                        }
+                        
+                        // Exibir a resposta
+                        responseContent.innerHTML = `
+                            <div style="border-left: 4px solid #1a2a6c; padding-left: 15px;">
+                                <h3 style="color: #1a2a6c; margin-bottom: 10px;">Resultado da Consulta</h3>
+                                <p><strong>Tipo:</strong> ${type}</p>
+                                <p><strong>Valor consultado:</strong> ${value}</p>
+                                <p><strong>Resultado:</strong> ${randomResponse}</p>
+                                <p style="margin-top: 15px; font-size: 0.9em; color: #6c757d;">
+                                    Consulta realizada em: ${new Date().toLocaleString('pt-BR')}
+                                </p>
+                            </div>
+                        `;
+                        
+                        // Reativar o botão
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Consulta';
+                        
+                    }, 3000);
+                }
+            }
+            
+            function loadAdminRequests() {
+                const requestsList = document.getElementById('requestsList');
+                const noRequests = document.getElementById('noRequests');
+                
+                // Limpar a lista
+                requestsList.innerHTML = '';
+                
+                if (requests.length === 0) {
+                    requestsList.appendChild(noRequests);
+                    noRequests.style.display = 'block';
+                    return;
+                }
+                
+                noRequests.style.display = 'none';
+                
+                // Adicionar cada requisição à lista
+                requests.forEach(request => {
+                    const requestItem = document.createElement('div');
+                    requestItem.className = 'request-item';
+                    
+                    const timestamp = new Date(request.timestamp).toLocaleString('pt-BR');
+                    
+                    requestItem.innerHTML = `
+                        <div class="request-header">
+                            <span>${request.type} - ${request.value}</span>
+                            <span class="status ${request.status}">${request.status === 'pending' ? 'Pendente' : 'Respondida'}</span>
+                        </div>
+                        <div class="request-data">
+                            <strong>Usuário:</strong> ${request.user}
+                        </div>
+                        <div class="request-data">
+                            <strong>Data/Hora:</strong> ${timestamp}
+                        </div>
+                    `;
+                    
+                    if (request.response) {
+                        const responseTime = new Date(request.responseTime).toLocaleString('pt-BR');
+                        requestItem.innerHTML += `
+                            <div class="request-data">
+                                <strong>Resposta:</strong> ${request.response}
+                            </div>
+                            <div class="request-data">
+                                <strong>Respondido em:</strong> ${responseTime}
+                            </div>
+                        `;
+                    }
+                    
+                    requestsList.appendChild(requestItem);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
